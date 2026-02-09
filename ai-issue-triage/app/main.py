@@ -1,13 +1,12 @@
 from fastapi import FastAPI
 from contextlib import asynccontextmanager
-
 from app.api.health import router as health_router
 from app.api.issues import router as issues_router
 from app.core.config import settings
 from app.core.logging import request_id_middleware
 from app.core.database import engine, Base
-from app.models import issue  # noqa
-
+from app.models import issue  
+import app.models.triage_result
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
