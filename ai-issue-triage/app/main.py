@@ -5,7 +5,7 @@ import logging
 from app.api.health import router as health_router
 from app.api.issues import router as issues_router
 from app.core.config import settings
-from app.core.logging import request_id_middleware, logger
+from app.core.logging_config import request_id_middleware, logger
 from app.core.database import engine, Base
 
 # Import models so SQLAlchemy registers them

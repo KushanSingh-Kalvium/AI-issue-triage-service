@@ -1,4 +1,4 @@
-from app.services.classifier.heuristic import HeuristicClassifier
+from app.services.classifier.rule_based import HeuristicClassifier
 from app.services.classifier.base import IssueClassifier
 
 _classifier: IssueClassifier | None = None

@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, Request
 from sqlalchemy.orm import Session
 
-from app.core.deps import get_db
+from app.core.dependencies import get_db
 from app.core.log_utils import log_info, log_error
 
 from app.models.issue import Issue
@@ -10,7 +10,7 @@ from app.models.issue_embedding import IssueEmbedding
 
 from app.schemas.triage import IssueCreate
 from app.services.classifier.factory import get_classifier
-from app.services.priority import assign_priority
+from app.services.priority_policy import assign_priority
 from app.services.labels import suggest_labels
 from app.services.embeddings import embed
 from app.services.duplicates import find_duplicates
@@ -18,7 +18,7 @@ from app.services.duplicates import find_duplicates
 router = APIRouter(prefix="/issues", tags=["issues"])
 
 
-@router.post("/")
+@router.post("")
 def create_issue(
     payload: IssueCreate,
     request: Request,
